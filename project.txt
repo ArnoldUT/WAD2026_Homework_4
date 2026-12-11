@@ -1,0 +1,5 @@
+Team code (number): Group BC from Group 3
+Team name(s): Arnold Grosberg, Andreas Rey Hõim, Magnus Moosar
+Valid and accessible link to the repository that contains your homework: https://github.com/ArnoldUT/WAD2026_Homework
+
+Homework 1 and 2 (not needed anymore): The link to the deployed project (GitHub page): https://arnoldut.github.io/WAD2026_Homework/HW_1_and_2/index.html
