@@ -1,49 +1,116 @@
-// From Homework 3, TODO WIP
-// -----
 
 <template>
-  <main class="home">
-    <div class="page-heading">
-      <h1>Latest Posts</h1>
+  <main class="home-container">
 
-      <button class="reset-button" @click="resetLikes">
-        Reset All Likes
-      </button>
+    <div class="page-heading">
+      <h1>All Posts</h1>
+
+      <div class="actions">
+        <button @click="$router.push('/add-post')">
+          Add Post
+        </button>
+
+        <button class="delete-button" @click="deleteAll">
+          Delete All
+        </button>
+
+        <button class="logout-button" @click="logout">
+          Logout
+        </button>
+      </div>
     </div>
 
-    <PostItem
+    <p v-if="loading">Loading posts...</p>
+
+    <p v-if="error" class="error">
+      {{ error }}
+    </p>
+
+    <div
       v-for="post in posts"
       :key="post.id"
-      :post-id="post.id"
-    />
+      class="post-card"
+      @click="$router.push('/post/' + post.id)"
+    >
+      <p>{{ post.body }}</p>
+
+      <small>
+        {{ formatDate(post.date) }}
+      </small>
+    </div>
+
+    <p v-if="!loading && posts.length === 0">
+      No posts available.
+    </p>
+
   </main>
 </template>
 
 <script>
-import PostItem from '../components/PostItem.vue'
+import api from '../axios'
 
 export default {
-  components: {
-    PostItem
-  },
-
-  computed: {
-    posts() {
-      return this.$store.getters.allPosts
+  data() {
+    return {
+      posts: [],
+      loading: false,
+      error: ''
     }
   },
 
+  mounted() {
+    this.fetchPosts()
+  },
+
   methods: {
-    resetLikes() {
-      this.$store.dispatch('resetLikes')
+    async fetchPosts() {
+      this.loading = true
+      this.error = ''
+
+      try {
+        const response = await api.get('/posts')
+        this.posts = response.data
+
+      } catch (error) {
+        this.error = 'Could not load posts.'
+
+      } finally {
+        this.loading = false
+      }
+    },
+
+    async deleteAll() {
+      if (!confirm('Are you sure you want to delete all posts?')) {
+        return
+      }
+
+      try {
+        await api.delete('/posts')
+        this.posts = []
+
+      } catch (error) {
+        this.error = 'Could not delete posts.'
+      }
+    },
+
+    async logout() {
+      try {
+        await api.post('/logout')
+      } finally {
+        await this.$router.push('/')
+      }
+    },
+
+    formatDate(date) {
+      return new Date(date).toLocaleString()
     }
   }
 }
 </script>
 
 <style scoped>
-.home {
-  max-width: 850px;
+.home-container {
+  max-width: 950px;
   margin: 40px auto;
   padding: 0 20px;
 }
@@ -52,23 +119,58 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
 }
 
 .page-heading h1 {
   color: #263449;
 }
 
-.reset-button {
-  background: #34495e;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 15px;
+  background: #263449;
   color: white;
   border: none;
-  padding: 11px 18px;
   border-radius: 6px;
   cursor: pointer;
 }
 
-.reset-button:hover {
-  background: #1c2833;
+.delete-button {
+  background: #e74c3c;
+}
+
+.logout-button {
+  background: #7f8c8d;
+}
+
+.post-card {
+  background: white;
+  padding: 22px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+}
+
+.post-card small {
+  display: block;
+  color: #888;
+  margin-top: 15px;
+}
+
+.error {
+  color: red;
 }
 </style>
