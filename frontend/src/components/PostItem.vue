@@ -1,3 +1,5 @@
+// From Homework 3, TODO WIP
+// -----
 <template>
   <article v-if="post" class="post">
     <h3>{{ post.author }}</h3>

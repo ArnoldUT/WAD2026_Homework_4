@@ -1,3 +1,5 @@
+// From Homework 3, TODO WIP
+// -----
 
 <template>
   <main class="home">

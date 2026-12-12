@@ -1,3 +1,5 @@
+// From Homework 3, TODO WIP
+// -----
 <script setup>
 import { ref, computed } from "vue";
 

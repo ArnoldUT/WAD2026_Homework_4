@@ -1,3 +1,5 @@
+// From Homework 3, TODO WIP
+// -----
 <template>
   <header class="header">
     <div class="header-content">

@@ -1,3 +1,5 @@
+// From Homework 3, TODO WIP
+// -----
 <template>
   <footer class="footer">
     <div class="footer-content">

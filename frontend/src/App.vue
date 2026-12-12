@@ -1,3 +1,4 @@
+
 <template>
   <div id="app">
     <AppHeader />
@@ -9,15 +10,15 @@
 </template>
 
 <script>
-import AppHeader from "./components/AppHeader.vue";
-import AppFooter from "./components/AppFooter.vue";
+import AppHeader from './components/AppHeader.vue'
+import AppFooter from './components/AppFooter.vue'
 
 export default {
   components: {
     AppHeader,
-    AppFooter,
-  },
-};
+    AppFooter
+  }
+}
 </script>
 
 <style>
@@ -25,10 +26,6 @@ export default {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
-
-html {
-  overflow-y: scroll;
 }
 
 body {
@@ -43,7 +40,7 @@ body {
   flex-direction: column;
 }
 
-main {
+#app > main {
   flex: 1;
 }
 </style>
