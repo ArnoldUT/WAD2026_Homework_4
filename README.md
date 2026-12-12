@@ -15,17 +15,25 @@ Valid and accessible link to the repository that contains your Project: https://
 
 ## Project setup
 Make sure to have Node installed: https://courses.cs.ut.ee/2026/WAD/fall/Main/PS08-1html
+Make sure to have PostgreSQL installed: https://courses.cs.ut.ee/2026/WAD/fall/Main/PS12-1
 
+### Compiles for development
+In the folders frontend and backend run:
 ```
 npm install
 ```
 
-### Compiles for development
+Inside the backend folder:
+```
+node server.js
+```
+Inside the frontend folder:
 ```
 npm run dev
 ```
 
 ### Compiles and minifies for production
+Inside the frontend folder:
 ```
 npm run build
 ```
