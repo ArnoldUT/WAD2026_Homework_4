@@ -1,12 +1,17 @@
+import axios from "axios";
 
-import axios from 'axios'
-
+// Create an Axios instance for communicating with the backend
 const api = axios.create({
-  baseURL: 'http://localhost:3000/api',
-  withCredentials: true,
-  headers: {
-    'Content-Type': 'application/json'
-  }
-})
+  // Base URL for all backend API requests
+  baseURL: "http://localhost:3000/api",
 
-export default api
+  // Include cookies in requests for JWT authentication
+  withCredentials: true,
+
+  // Send data in JSON format
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+export default api;
