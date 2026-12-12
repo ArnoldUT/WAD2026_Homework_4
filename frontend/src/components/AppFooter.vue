@@ -1,12 +1,10 @@
-// From Homework 3, TODO WIP
-// -----
 <template>
   <footer class="footer">
     <div class="footer-content">
-      <p>&copy; {{ currentYear }} Homework 3. All rights reserved.</p>
+      <p>&copy; {{ currentYear }} Homework 4. All rights reserved.</p>
 
       <nav aria-label="Footer navigation">
-        <RouterLink to="/">Home</RouterLink>
+        <RouterLink to="/home">Home</RouterLink>
         <RouterLink to="/signup">Sign Up</RouterLink>
       </nav>
     </div>

@@ -1,14 +1,46 @@
-// From Homework 3, TODO WIP
-// -----
+<script setup>
+import { ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import api from "../axios";
+import { authenticated } from "../auth";
+
+const route = useRoute();
+const router = useRouter();
+const isAuthenticated = ref(false);
+
+async function refreshAuthentication() {
+  isAuthenticated.value = await authenticated();
+}
+
+async function handleLogout() {
+  try {
+    await api.post("/logout");
+  } finally {
+    isAuthenticated.value = false;
+    await router.push("/");
+  }
+}
+
+refreshAuthentication();
+watch(() => route.fullPath, refreshAuthentication);
+</script>
+
 <template>
   <header class="header">
     <div class="header-content">
-      <h1>Homework 3</h1>
+      <h1>Homework 4</h1>
 
       <!-- Navigation links -->
       <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/signup">Sign Up</RouterLink>
+        <template v-if="isAuthenticated">
+          <RouterLink to="/home">Posts</RouterLink>
+          <RouterLink to="/contacts">Contacts</RouterLink>
+          <button type="button" @click="handleLogout">Log out</button>
+        </template>
+        <template v-else>
+          <RouterLink to="/">Log in</RouterLink>
+          <RouterLink to="/signup">Sign Up</RouterLink>
+        </template>
       </nav>
     </div>
   </header>
@@ -56,6 +88,20 @@ nav a {
 /* Navigation link hover effect */
 nav a:hover {
   color: #d6eaf8;
+}
+
+nav button {
+  border: 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+nav button:hover {
+  color: #d6eaf8;
+  text-decoration: underline;
 }
 
 /* Highlight the active page */

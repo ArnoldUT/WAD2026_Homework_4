@@ -1,10 +1,13 @@
-// From Homework 3, TODO WIP
-// -----
 <script setup>
 import { ref, computed } from "vue";
+import { useRouter } from "vue-router";
+import api from "../axios";
 
+const router = useRouter();
 const email = ref("");
 const password = ref("");
+const errorMessage = ref("");
+const loading = ref(false);
 
 // Generate a list of failed password requirements
 const failedRules = computed(() => {
@@ -45,9 +48,26 @@ const failedRules = computed(() => {
 });
 
 // Handle form submission
-function handleSignup() {
-  if (failedRules.value.length === 0) {
-    alert("Signup successful!");
+async function handleSignup() {
+  errorMessage.value = "";
+
+  if (failedRules.value.length > 0) {
+    return;
+  }
+
+  loading.value = true;
+
+  try {
+    await api.post("/signup", {
+      email: email.value,
+      password: password.value,
+    });
+    await router.push("/home");
+  } catch (error) {
+    errorMessage.value =
+      error.response?.data?.message || "Unable to sign up. Please try again.";
+  } finally {
+    loading.value = false;
   }
 }
 </script>
@@ -81,8 +101,14 @@ function handleSignup() {
           />
         </div>
 
+        <p v-if="errorMessage" class="error-message" role="alert">
+          {{ errorMessage }}
+        </p>
+
         <!-- Signup button -->
-        <button type="submit">Sign Up</button>
+        <button type="submit" :disabled="loading || failedRules.length > 0">
+          {{ loading ? "Signing up..." : "Sign Up" }}
+        </button>
       </form>
     </div>
 
@@ -188,8 +214,19 @@ button {
 }
 
 /* Button hover effect */
-button:hover {
+button:hover:not(:disabled) {
   background: #1c2833;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.error-message {
+  margin-bottom: 12px;
+  color: #b00020;
+  font-size: 0.875rem;
 }
 
 /* Invalid password requirement */
