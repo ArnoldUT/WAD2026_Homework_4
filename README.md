@@ -17,6 +17,9 @@ Valid and accessible link to the repository that contains your Project: https://
 Make sure to have Node installed: https://courses.cs.ut.ee/2026/WAD/fall/Main/PS08-1html
 Make sure to have PostgreSQL installed: https://courses.cs.ut.ee/2026/WAD/fall/Main/PS12-1
 
+Copy "backend/.env_EXAMPLE" and rename the copy to ".env".
+Fill in the environment variables according to your local configuration.
+
 ### Compiles for development
 In the folders frontend and backend run:
 ```
